@@ -1,0 +1,17 @@
+vosk
+onnx
+openwakeword
+sounddevice
+soundfile
+numpy
+pandas
+requests
+python-dotenv
+pillow
+pystray
+keyboard
+pywin32
+openvino-genai
+huggingface_hub
+ollama
+piper-tts

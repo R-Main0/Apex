@@ -39,7 +39,7 @@ def home():
     govee_local.brightness(STRIP_IP, 50)
     
 def wake():
-    print("Waking up systems...")
+    audio.enqueue_speech("Waking up systems...")
     govee_local.switchAll(1)
 
 def sleep():
@@ -59,9 +59,9 @@ def sleep():
     
     state.night = True
     keyboard.press_and_release('windows+x')
-    time.sleep(0.2)
+    time.sleep(0.4)
     keyboard.press_and_release('u')
-    time.sleep(0.2)
+    time.sleep(0.4)
     keyboard.press_and_release('s')    
 
 def night():
@@ -79,12 +79,13 @@ def fade():
     wallpaper.setWallpaper("Fade")
 
 def clear():
-    print("Clearing Screen...")
+    audio.enqueue_speech("Clearing Screen...")
     keyboard.press_and_release('windows+d')
     
 def deactivate():
-    print("Shutting Down Systems...")
     govee_local.brightness(STRIP_IP, 50)
+    audio.enqueue_speech("Deactivating Apex. Goodbye.")
+    time.sleep(2)
     controller.end()
 
 def xbox_on():

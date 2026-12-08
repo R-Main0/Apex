@@ -2,6 +2,7 @@ import subprocess
 
 XBOX_WAKE_SCRIPT = r"C:\Users\cathy\Apex\src\3.10_python_files\xbox_wake.py"
 
+
 def power_on():
     try:
         subprocess.Popen(

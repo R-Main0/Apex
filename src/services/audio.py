@@ -2,7 +2,10 @@ import threading
 import queue
 import sounddevice as sd
 import soundfile as sf
+import listener.sound.tts as tts
+import variables.state as state
 import os
+import time
 
 # --- Setup ---
 audio_queue = queue.Queue()
@@ -12,6 +15,9 @@ SOUNDS_DIR = r"C:\Users\cathy\Apex\resources\audio"
 def enqueue_sound(filename, priority=False):
     audio_queue.put(("sound", filename, priority))
 
+def enqueue_speech(text):
+    audio_queue.put(("speech", text, False))
+
 # --- Worker Thread ---
 def audio_worker():
     while True:
@@ -20,11 +26,20 @@ def audio_worker():
         if priority:
             clear_queue()
 
-        if task_type == "sound":
-            path = os.path.join(SOUNDS_DIR, data)
-            play_sound(path)
-
-        audio_queue.task_done()
+        try:
+            if task_type == "sound":
+                path = os.path.join(SOUNDS_DIR, data)
+                play_sound(path)
+            elif task_type == "speech":
+                state.speaking = True
+                tts.speak(data)
+        except Exception as e:
+            print(f"[Audio error: {e}]")  # Keep the worker alive so later sounds still play
+        finally:
+            if state.speaking:
+                state.speak_end = time.time()
+            state.speaking = False  # Always un-mute the mic, even if speaking failed
+            audio_queue.task_done()
 
 # --- Utility ---
 def clear_queue():

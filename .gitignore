@@ -1,3 +1,12 @@
-vosk-model-small-en-us-0.15
-vosk-model-en-us-0.22-lgraph
+# --- Models (download them; see README) ---
+models/
+vosk-model-*/
+*.zip
+
+# --- Secrets ---
 .env
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv*/

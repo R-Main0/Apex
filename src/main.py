@@ -4,7 +4,6 @@ import listener.actions as actions
 import listener.stream as stream
 import services.audio as audio
 import services.lighting.govee_local as govee_local
-import variables.config as config
 import os
 import time
 from PIL import Image

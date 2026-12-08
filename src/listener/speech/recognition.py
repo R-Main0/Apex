@@ -8,6 +8,7 @@ KEYWORDS = {
     "return": actions.home,
     "fade": actions.fade,
     "box": actions.xbox_on,
+    "xbox": actions.xbox_on,
     "night": actions.night,
     "fire": actions.fire,
     "deep": actions.deep,
@@ -24,11 +25,16 @@ KEYWORDS = {
     "cycle": actions.rotate
 }
 
-model = vosk.Model(config.vosk_path_small)
 #grammar = json.dumps(list(KEYWORDS.keys()))
+model = None
 
 class SpeechRecognizer:
+    # Vosk is no longer used by core.py (Whisper replaced it). The model now only
+    # loads if a SpeechRecognizer is created, so importing KEYWORDS stays fast.
     def __init__(self):
+        global model
+        if model is None:
+            model = vosk.Model(config.vosk_path_lgraph)
         self.rec = vosk.KaldiRecognizer(model, config.sr)
 
     def process(self, data):

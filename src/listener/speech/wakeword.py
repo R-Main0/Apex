@@ -13,7 +13,7 @@ def check_wakeword(data):
     score = list(prediction.values())[0]
 
     if score > config.wake_threshold and time.time() - state.wake_time > config.wake_period + 4:
-        print(f"Wake word detected! Score: {score}")
+        #print(f"Wake word detected! Score: {score}")
         state.awake = True
         state.night = False
         state.wake_time = time.time()
