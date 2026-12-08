@@ -54,7 +54,7 @@ def recognize_loop():
             wakeword.model.reset()  # Clears its sliding audio window and old scores
             listener.reset()        # Drops any half-sentence recorded before the mute
             if state.awake:
-                go_to_sleep()  # You woke Apex just before it started talking; it talked over you, so start over
+                go_to_sleep()  # Apex woke just before it started talking; it talked over you, so start over
 
         event.check_clap(data)
 
