@@ -2,6 +2,7 @@ import threading
 import queue
 import sounddevice as sd
 import soundfile as sf
+from listener.sound import event
 import listener.sound.tts as tts
 import variables.state as state
 import os
@@ -38,6 +39,7 @@ def audio_worker():
         finally:
             if state.speaking:
                 state.speak_end = time.time()
+            event.alterAllVolumeButCurrent(1)
             state.speaking = False  # Always un-mute the mic, even if speaking failed
             audio_queue.task_done()
 

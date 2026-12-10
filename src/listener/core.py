@@ -30,7 +30,6 @@ def find_command(text):
 def go_to_sleep():
     #print("Apex asleep")
     state.awake = False
-    event.alterAllVolumeButCurrent(1)
     listener.reset()
     if not state.night:
         govee_local.brightness("192.168.1.97", 50)
