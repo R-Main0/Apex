@@ -15,3 +15,6 @@ openvino-genai
 huggingface_hub
 ollama
 piper-tts
+numpy
+pycaw
+comtypes

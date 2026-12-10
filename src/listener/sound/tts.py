@@ -1,7 +1,7 @@
 import sounddevice as sd
 from piper_tts import PiperVoice, SynthesisConfig
 
-voice = PiperVoice.load(r"C:\Users\cathy\Apex\models\piper\BT7274.onnx")
+voice = PiperVoice.load(r"C:\Users\cathy\Apex\models\piper\en_GB-northern_english_male-medium.onnx")
 style = SynthesisConfig(length_scale=.9, volume=1.0)
 
 def speak(text):

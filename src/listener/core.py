@@ -30,6 +30,7 @@ def find_command(text):
 def go_to_sleep():
     #print("Apex asleep")
     state.awake = False
+    event.alterAllVolumeButCurrent(1)
     listener.reset()
     if not state.night:
         govee_local.brightness("192.168.1.97", 50)
@@ -64,6 +65,7 @@ def recognize_loop():
         if state.awake:
             # Collect audio until you stop talking, then transcribe it with Whisper
             text = listener.feed(data)
+            event.alterAllVolumeButCurrent(.2)
 
             if text is not None:
                 print(f"Heard: {text}")

@@ -1,3 +1,4 @@
+from listener.sound import event
 import services.lighting.govee_local as govee_local
 import services.xbox as xbox
 import services.lighting.govee_api as govee_api
@@ -116,6 +117,7 @@ def interstellar():
 
 def boot():
     print("Initializing...")
+    event.alterAllVolumeButCurrent(0.2)
     audio.enqueue_sound("coalescence_jingle.wav")
     time.sleep(.4)
     govee_local.switch(STRIP_IP, 1)
@@ -137,6 +139,7 @@ def boot():
         time.sleep(.4)
     time.sleep(2)
     home()
+    event.alterAllVolumeButCurrent(1)
 
 
 def rise():

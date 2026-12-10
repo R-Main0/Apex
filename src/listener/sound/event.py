@@ -1,14 +1,23 @@
 import numpy as np
-import pandas
-import time
-from openwakeword.model import Model
 from variables import config, state
-from services.lighting import govee_local
-import services.audio as audio
+from pycaw.pycaw import AudioUtilities, ISimpleAudioVolume
+
 
 Debug = 0
-
 pthresh = 100
+
+
+devices = AudioUtilities.GetSpeakers()
+volume = devices.EndpointVolume
+sessions = AudioUtilities.GetAllSessions()
+
+# 1 = 100%, .2 = 20%
+def alterAllVolumeButCurrent(level):
+    for session in sessions:
+        volume = session._ctl.QueryInterface(ISimpleAudioVolume)
+        if session.Process and session.Process.name() != "pythonw.exe":
+            volume.SetMasterVolume(level, None)
+
 
 def check_clap(data): 
     #--- +-32768 Max/Min ---
